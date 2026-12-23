@@ -1,0 +1,40 @@
+Annotation Guideline: pressurized_container (class id 0), v1
+1. Objective
+Class: pressurized_container (class_id = 0). It covers gas cylinders and fire extinguishers.
+Format: tight, axis-aligned bounding boxes in YOLO format (<class_id> <x_center> <y_center> <width> <height>, normalized to [0, 1]). Images with no target get an empty .txt file.s
+Purpose: Wasteer's models monitor waste bunker deliveries for hazardous items. A pressurized cylinder arriving in the waste is a safety risk, so the detector must find it reliably, including in clutter.
+2. Label this
+
+Label every visible gas cylinder and fire extinguisher, in any condition (rusted, dirty, dented, burnt).
+
+Gas cylinders (LPG, propane, acetylene, oxygen, helium and similar). Cues: a rounded shoulder tapering into a narrow neck, a valve, handwheel or protective collar on top, and a heavy steel body, often with a foot ring.
+Fire extinguishers. Cues: a top handle and discharge lever, a hose or discharge horn, and a pressure gauge or safety pin.
+Label an object only if at least one cue (valve, collar, neck, handle, nozzle) lets you identify it with confidence.
+3. Don't label this
+
+Leave these unlabeled, so they act as background. Each has a visible reason.
+
+Aerosol and consumer spray cans, small camping or CO₂ cartridges: consumer-size and outside the target (gas cylinders and extinguishers).
+Drums and barrels: flat lid with ribs and bungs, no neck or valve.
+Beer kegs: squat stainless body with rolled rims and a recessed coupler, no neck or valve.
+Water heaters, boilers, fixed storage tanks: large insulated or installed tanks with pipe ports, not a single valve.
+Buoys and floats: hollow plastic with eyelets, no valve hardware.
+Engines and motor housings: cast metal with fins and flanges, no smooth dome.
+Food and beverage tins, jerrycans, milk churns: thin-walled, no valve.
+Cut-open cylinder bodies with no valve or neck remaining: no identifying cue.
+Anything printed on posters or signs: not a real object.
+4. Box rules
+Tight box. Include the body, valve, collar, handle and any short clipped nozzle. Exclude a long, loose or dangling hose, shadows, trolleys, and the surface it stands on.
+One box per object. In piles, label each cylinder separately. Boxes may overlap. Never merge neighbours into one box.
+Partly hidden. Box only the visible part, never the guessed hidden part. Label it if a cue is visible and you are confident. As a guide, about a third of the body or more is visible. Skip a mere sliver.
+Cut off by the image edge. Same rule: box the visible part if a cue is visible.
+Distant or small. Label only if the box is at least 16 × 16 px and a cue is still identifiable. Skip anything smaller or anything you would have to guess.
+5. Unsure cases
+If you cannot tell after one look, do not guess. Skip it and write the image name in the uncertainty log.
+An image with an unresolved case must stay out of val.
+Any rule change goes in the changelog, and earlier images are rechecked against it.
+6. Quality check
+Review pass: the next day, re-open every image and count duplicate, missing and misaligned boxes.
+Automated check: run validate_dataset.py on the labeled set.
+
+Changelog: v1 (22 Dec 2026): initial version.
